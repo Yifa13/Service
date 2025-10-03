@@ -1,0 +1,56 @@
+/* Add any styles for the calculation component here */
+
+/* General styles for the CalculationComponent */
+
+/* Styling the tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 16px;
+  text-align: left;
+}
+
+table th, table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+table th {
+  background-color: #f4f4f4;
+  color: #333;
+}
+
+/* Styling buttons */
+button {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+/* Styling inputs */
+input[type="text"] {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 14px;
+  width: calc(100% - 22px);
+}
+
+/* Adding spacing */
+.container {
+  padding: 20px;
+}
+
+/* Highlight selected rows */
+.selected {
+  background-color: #d1e7dd;
+}

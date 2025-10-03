@@ -1,0 +1,85 @@
+<section style="margin-top:1.5rem;">
+  <h2>Penjumlahan dan Luas Segitiga</h2>
+
+  <div style="margin-top:0.75rem">
+    <h3>Penjumlahan</h3>
+    <label>A: <input type="number" [(ngModel)]="addA" /></label>
+    <label style="margin-left:0.5rem">B: <input type="number" [(ngModel)]="addB" /></label>
+    <button (click)="doAdd()" style="margin-left:0.5rem">Hitung</button>
+    <div *ngIf="addResult !== null" style="margin-top:0.5rem">Hasil: {{ addResult }}</div>
+  </div>
+
+  <div style="margin-top:1rem">
+    <h3>Luas Segitiga</h3>
+    <label>Alas: <input type="number" [(ngModel)]="base" /></label>
+    <label style="margin-left:0.5rem">Tinggi: <input type="number" [(ngModel)]="height" /></label>
+    <button (click)="calcTriangleArea()" style="margin-left:0.5rem">Hitung Luas</button>
+    <div *ngIf="areaResult !== null" style="margin-top:0.5rem">Luas: {{ areaResult }}</div>
+  </div>
+</section>
+
+<section style="margin-top:2rem;">
+  <h2>Resep dari API</h2>
+  <button (click)="fetchRecipes()" style="margin-bottom:1rem">Ambil Resep</button>
+  <ol>
+    <li *ngFor="let recipe of recipes">
+      <input type="checkbox" (change)="toggleRecipeSelection(recipe.id)" />
+      {{ recipe.name }}
+    </li>
+  </ol>
+
+  <h3>Hasil Checklist Resep</h3>
+  <table border="1" style="margin-top:1rem; width:100%;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nama Resep</th>
+        <th>Bahan</th>
+        <th>Instruksi</th>
+        <th>Waktu Persiapan</th>
+        <th>Waktu Memasak</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let recipe of getSelectedRecipes()">
+        <td>{{ recipe.id }}</td>
+        <td>{{ recipe.name }}</td>
+        <td>{{ recipe.ingredients }}</td>
+        <td>{{ recipe.instructions }}</td>
+        <td>{{ recipe.prepTimeMinutes }} Menit</td>
+        <td>{{ recipe.cookTimeMinutes }} Menit</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section style="margin-top:2rem;">
+  <h2>Komentar dari API</h2>
+  <button (click)="fetchComments()" style="margin-bottom:1rem">Ambil Komentar</button>
+  <ol>
+    <li *ngFor="let comment of comments">
+      <input type="checkbox" (change)="toggleCommentSelection(comment.id)" />
+      <strong>{{ comment.name }}</strong>: {{ comment.body }}
+    </li>
+  </ol>
+
+  <h3>Hasil Checklist Komentar</h3>
+  <table border="1" style="margin-top:1rem; width:100%;">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nama</th>
+        <th>Email</th>
+        <th>Komentar</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let comment of getSelectedComments()">
+        <td>{{ comment.id }}</td>
+        <td>{{ comment.name }}</td>
+        <td>{{ comment.email }}</td>
+        <td>{{ comment.body }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
